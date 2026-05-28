@@ -4,6 +4,7 @@
 #include "functions/interfaces/showMenu/showMenuInterface.h"
 #include "functions/interfaces/addUsers/addUserInterface.h"
 #include "functions/interfaces/showUsers/showUsersInterface.h"
+#include "functions/interfaces/searchUsers/searchUsersInterface.h"
 #include "functions/createUser/createNewUser.h"
 #include "functions/showUser/showUsers.h"
 #include "functions/searchUsers/searchUsers.h"
@@ -28,6 +29,7 @@ int main(void){
                 createNewUser(Usuarios, quantidadeUsuarios);
                 break;
             case 2:
+                searchUsersInterface();
                 searchUsers(Usuarios, quantidadeUsuarios);
                 break;
             case 3:
