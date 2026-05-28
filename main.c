@@ -1,0 +1,49 @@
+#include <stdio.h>
+#include "structs/userStruct.h"
+
+#include "functions/interfaces/showMenu/showMenuInterface.h"
+#include "functions/interfaces/addUsers/addUserInterface.h"
+#include "functions/interfaces/showUsers/showUsersInterface.h"
+#include "functions/createUser/createNewUser.h"
+#include "functions/showUser/showUsers.h"
+
+//compilar tudo junto com gcc -o
+
+int main(void){
+    int quantidadeUsuarios;
+    printf("Quantos usuarios?: ");
+    scanf("%d", &quantidadeUsuarios);
+    struct user Usuarios[quantidadeUsuarios];
+    
+    int option;
+    do {
+        showMenuInterface();
+        scanf("%d", &option);
+        switch(option){
+            case 0:
+            break;
+            case 1:
+                addUserInterface();
+                createNewUser(Usuarios, quantidadeUsuarios);
+                break;
+            case 2:
+                printf("Buscar");
+                break;
+            case 3:
+                showUsersInterface();
+                showUsers(Usuarios, quantidadeUsuarios);
+                break;
+            case 4:
+                printf("Editar");
+                break;
+            case 5:
+                printf("Remover");
+                break;
+            default:
+                printf("Invalid option.");
+                break;
+        }
+    }while(option != 0);
+
+    return 0;
+}
