@@ -5,35 +5,43 @@
 
 void searchUsers(struct user usr[], int quantidadeDeUsuarios){
     int isInUsers = 0;
-    char searchMethod[50];
+    int searchMethod;
 
     printf("1 - Buscar por nome\n2 - Buscar por numero de telefone\n");
     printf("-> ");
-    scanf("%s", searchMethod);
+    scanf("%d", &searchMethod);
 
-    char* nomeABuscar;
-    char* numeroABuscar;
+    char nomeABuscar[50];
+    char numeroABuscar[50];
 
-    if(strcmp(searchMethod, '1') == 0){
+    if(searchMethod == 1){
         printf("Digite o nome que deseja buscar: ");
-        scanf("%s", nomeABuscar);
+        scanf("%49s", nomeABuscar);
         for(int i = 0; i < quantidadeDeUsuarios; i++){
+
+            //compara os nomes buscados com os nomes da struct
             if(strcmp(usr[i].name, nomeABuscar) == 0){
                 isInUsers = 1;
-                printf("Nome: [%s]\nTelefone: [%s]", usr[i].name, usr[i].phone);
+                printf("Nome: [%s]\nTelefone: [%s]\n", usr[i].name, usr[i].phone);
             }
         }
-    }else if(strcmp(searchMethod, '2') == 0){
+    }else if(searchMethod == 2){
         printf("Digite o numero que deseja buscar: ");
-        scanf("%s", numeroABuscar);
+        scanf("%49s", numeroABuscar);
         for(int i = 0; i < quantidadeDeUsuarios; i++){
+
+            //compara o numero buscado com os numeros da struct
             if(strcmp(usr[i].phone, numeroABuscar) == 0){
                 isInUsers = 1;
-                printf("Nome: [%s]\nTelefone: [%s]", usr[i].name, usr[i].phone);
+                printf("Nome: [%s]\nTelefone: [%s]\n", usr[i].name, usr[i].phone);
             }
         }
     } else {
         printf("Método inválido");
+    }
+
+    if(isInUsers == 0){
+        printf("Usuário não encontrado.\n");
     }
 
 }

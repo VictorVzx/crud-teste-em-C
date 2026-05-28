@@ -3,6 +3,6 @@
 
 void showUsers(struct user users[], int quantidadeDeUsuarios){
     for(int i = 0; i < quantidadeDeUsuarios; i++){
-        printf("Nome do %dº usuario: %s\nTelefone do %dº usuario: %s", i+1, users[i].name, i+1, users[i].phone);
+        printf("Nome do %dº usuario: %s\nTelefone do %dº usuario: %s\n", i+1, users[i].name, i+1, users[i].phone);
     }
 }
