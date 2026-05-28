@@ -5,10 +5,41 @@ Estrutura:
 /crud-teste
     /functions
         /createUser
-            > create.c
-        /findUser
+            > createNewUser.c
+            > createNewUser.h
+            > createNewUser.o
         /interfaces
-    /headers
+            /addUsers
+                > addUserInterface.c
+                > addUserInterface.h
+                > addUserInterface.o
+            /searchUsers
+                > searchUserInterface.c
+                > searchUserInterface.h
+                > searchUserInterface.o
+            /showMenu
+                > showMenuInterface.c
+                > showMenuInterface.h
+                > showMenuInterface.o
+            /showUsers
+                > showUsersInterface.c
+                > showUsersInterface.h
+                > showUsersInterface.o
+        /searchUsers
+            > searchUsers.c
+            > searchUsers.h
+            > searchUsers.o
+        /showUser
+            > showUsers.c
+            > showUsers.h
+            > showUsers.o
+    /structs
+        > userStruct.h
+    > main
+    > main.c
+    > main.o
+    > Makefile
+    > README.md
 ```
 
 ## TO-DO LIST
@@ -20,4 +51,3 @@ Estrutura:
 5. Delete Users Interface (Todo)
 6. Search Users Interface (Todo)
 
--> Make users count global
