@@ -19,3 +19,5 @@ Estrutura:
 4. Edit Users Interface (Todo)
 5. Delete Users Interface (Todo)
 6. Search Users Interface (Todo)
+
+-> Make users count global

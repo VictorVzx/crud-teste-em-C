@@ -13,8 +13,6 @@
 
 int main(void){
     int quantidadeUsuarios;
-    printf("Quantos usuarios?: ");
-    scanf("%d", &quantidadeUsuarios);
     struct user Usuarios[quantidadeUsuarios];
     
     int option;
@@ -26,6 +24,8 @@ int main(void){
             break;
             case 1:
                 addUserInterface();
+                printf("Quantos usuarios?: ");
+                scanf("%d", &quantidadeUsuarios);
                 createNewUser(Usuarios, quantidadeUsuarios);
                 break;
             case 2:
