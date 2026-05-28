@@ -1,7 +1,7 @@
 # CRUD TESTE
 Estrutura:
 
-```tree
+```text
 /crud-teste
     /functions
         /createUser
