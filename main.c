@@ -6,6 +6,7 @@
 #include "functions/interfaces/showUsers/showUsersInterface.h"
 #include "functions/createUser/createNewUser.h"
 #include "functions/showUser/showUsers.h"
+#include "functions/searchUsers/searchUsers.h"
 
 //compilar tudo junto com gcc -o
 
@@ -27,7 +28,7 @@ int main(void){
                 createNewUser(Usuarios, quantidadeUsuarios);
                 break;
             case 2:
-                printf("Buscar");
+                searchUsers(Usuarios, quantidadeUsuarios);
                 break;
             case 3:
                 showUsersInterface();
