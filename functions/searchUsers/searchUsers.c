@@ -5,16 +5,16 @@
 
 void searchUsers(struct user usr[], int quantidadeDeUsuarios){
     int isInUsers = 0;
-    int searchMethod;
+    char searchMethod[50];
 
     printf("1 - Buscar por nome\n2 - Buscar por numero de telefone\n");
     printf("-> ");
-    scanf("%d", &searchMethod);
+    scanf("%s", searchMethod);
 
     char* nomeABuscar;
     char* numeroABuscar;
 
-    if(searchMethod == 1){
+    if(strcmp(searchMethod, '1') == 0){
         printf("Digite o nome que deseja buscar: ");
         scanf("%s", nomeABuscar);
         for(int i = 0; i < quantidadeDeUsuarios; i++){
@@ -23,7 +23,7 @@ void searchUsers(struct user usr[], int quantidadeDeUsuarios){
                 printf("Nome: [%s]\nTelefone: [%s]", usr[i].name, usr[i].phone);
             }
         }
-    }else if(searchMethod == 2){
+    }else if(strcmp(searchMethod, '2') == 0){
         printf("Digite o numero que deseja buscar: ");
         scanf("%s", numeroABuscar);
         for(int i = 0; i < quantidadeDeUsuarios; i++){
