@@ -1,5 +1,8 @@
 #include <stdio.h>
+#include <unistd.h>
 #include "structs/userStruct.h"
+
+#include "functions/interfaces/clearTerminal/clearTerminal.h"
 
 #include "functions/interfaces/showMenu/showMenuInterface.h"
 #include "functions/interfaces/addUsers/addUserInterface.h"
@@ -9,18 +12,20 @@
 #include "functions/showUser/showUsers.h"
 #include "functions/searchUsers/searchUsers.h"
 
-#define LIMITE_USUARIOS 1024
-
 //compilar tudo junto com gcc -o
 
 int main(void){
-    int quantidadeUsuarios = LIMITE_USUARIOS;
+    int quantidadeUsuarios;
     
     struct user Usuarios[quantidadeUsuarios];
     
-    int option;
-    do {
-        showMenuInterface();
+    int option = 0;
+    do{
+        if(option == 0 || option == 6){
+            clearTerminal();
+            showMenuInterface();
+        }
+
         scanf("%d", &option);
         
         switch(option){
@@ -32,6 +37,7 @@ int main(void){
                 scanf("%d", &quantidadeUsuarios);
                 createNewUser(Usuarios, quantidadeUsuarios);
                 option = option;
+                printf("Pressione 6 para voltar ao menu.");
                 break;
             case 2:
                 searchUsersInterface();
@@ -47,10 +53,14 @@ int main(void){
             case 5:
                 printf("Remover");
                 break;
+            case 6:
+                showMenuInterface();
+                break;
             default:
                 printf("Invalid option.\n");
                 break;
         }
+        
     }while(option != 0);
 
     return 0;

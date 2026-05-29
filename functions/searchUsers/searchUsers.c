@@ -37,7 +37,7 @@ void searchUsers(struct user usr[], int quantidadeDeUsuarios){
             }
         }
     } else {
-        printf("Método inválido");
+        printf("Método inválido\n");
     }
 
     if(isInUsers == 0){
